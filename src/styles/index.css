@@ -137,6 +137,9 @@
 }
 
 @utility text-gradient {
+  /* Extend the painted area so descenders (g, p, y) are not clipped. */
+  padding-block: 0.12em 0.2em;
+  margin-block: -0.12em -0.2em;
   background: linear-gradient(180deg, var(--fg) 40%, color-mix(in srgb, var(--fg) 72%, var(--accent)));
   -webkit-background-clip: text;
   background-clip: text;
