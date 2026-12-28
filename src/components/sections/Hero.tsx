@@ -9,13 +9,15 @@ import { ResumeActions } from '../ui/ResumeActions';
 function Portrait() {
   return (
     <div className="card overflow-hidden p-2">
-      <div className="relative aspect-square overflow-hidden lg:aspect-[4/5] rounded-xl bg-surface-raised">
+      <div
+        className={`relative aspect-square overflow-hidden rounded-xl bg-surface-raised ${assets.photo ? '' : 'lg:aspect-[4/5]'}`}
+      >
         {assets.photo ? (
           <img
             src={assets.photo}
             alt={`Portrait of ${profile.name}`}
-            width={640}
-            height={800}
+            width={profile.assets.photoSize.width}
+            height={profile.assets.photoSize.height}
             fetchPriority="high"
             decoding="async"
             className="size-full object-cover"
@@ -39,7 +41,7 @@ export function Hero() {
   return (
     <section id={sections.home.id} aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
       <div aria-hidden="true" className="hero-backdrop absolute inset-0 -z-10" />
-      <div className="container-page grid items-center gap-8 pt-24 pb-16 sm:pt-36 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+      <div className="container-page grid items-center gap-8 pt-24 pb-16 sm:pt-36 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
         <div className="min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-medium text-muted sm:text-sm">
             <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />

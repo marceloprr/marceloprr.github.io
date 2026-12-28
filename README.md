@@ -90,7 +90,7 @@ Place your PDF at `public/resumes/marcelo-rodrigues-resume.pdf`. The **View Resu
 
 ### Profile photo
 
-Place a photo at `public/images/profile.jpg` (a 4:5 portrait works best). Without it, an initials placeholder is displayed. To use a different file name, update `assets.photo` in `src/data/profile.ts`.
+Place a photo at `public/images/profile.jpg` (a square portrait works best) and update `assets.photoSize` in `src/data/profile.ts`. Without it, an initials placeholder is displayed. To use a different file name, update `assets.photo` in the same file.
 
 ### Projects
 

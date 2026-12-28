@@ -34,6 +34,8 @@ export interface Profile {
   assets: {
     /** Path inside `public/`. The initials placeholder is shown if the file is missing. */
     photo: string;
+    /** Intrinsic size of the photo in pixels. */
+    photoSize: { width: number; height: number };
     /** Path inside `public/`. Resume actions are hidden if the file is missing. */
     resume: string;
   };
@@ -100,6 +102,7 @@ export const profile: Profile = {
   },
   assets: {
     photo: 'images/profile.jpg',
+    photoSize: { width: 200, height: 200 },
     resume: 'resumes/marcelo-rodrigues-resume.pdf',
   },
   seo: {
