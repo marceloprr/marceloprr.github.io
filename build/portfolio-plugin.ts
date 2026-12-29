@@ -1,10 +1,10 @@
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { education } from '../src/data/education.ts';
 import { experience } from '../src/data/experience.ts';
 import { profile } from '../src/data/profile.ts';
-import { projects } from '../src/data/projects.ts';
+import { collectProjectImagePaths, projects, projectsIntroduction } from '../src/data/projects/index.ts';
 import { skills } from '../src/data/skills.ts';
 
 const VIRTUAL_ID = 'virtual:portfolio-assets';
@@ -46,34 +46,84 @@ function structuredData(): string {
   return JSON.stringify(data).replaceAll('<', '\\u003c');
 }
 
-function headTags(): string {
-  const { title, description, ogImage, ogImageAlt } = profile.seo;
+interface PageSeo {
+  title: string;
+  description: string;
+  path: string;
+  type?: string;
+  includePersonLd?: boolean;
+}
+
+function headTags(page: PageSeo): string {
+  const { ogImage, ogImageAlt } = profile.seo;
   const meta = (attribute: 'name' | 'property', key: string, content: string) =>
     `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`;
+  const url = absoluteUrl(page.path === '/' ? '' : page.path);
 
   return [
-    `<title>${escapeHtml(title)}</title>`,
-    meta('name', 'description', description),
+    `<title>${escapeHtml(page.title)}</title>`,
+    meta('name', 'description', page.description),
     meta('name', 'author', profile.name),
     meta('name', 'robots', 'index, follow'),
-    `<link rel="canonical" href="${absoluteUrl()}" />`,
-    meta('property', 'og:type', 'profile'),
+    `<link rel="canonical" href="${url}" />`,
+    meta('property', 'og:type', page.type ?? 'website'),
     meta('property', 'og:site_name', profile.name),
     meta('property', 'og:locale', 'en_US'),
-    meta('property', 'og:url', absoluteUrl()),
-    meta('property', 'og:title', title),
-    meta('property', 'og:description', description),
+    meta('property', 'og:url', url),
+    meta('property', 'og:title', page.title),
+    meta('property', 'og:description', page.description),
     meta('property', 'og:image', absoluteUrl(ogImage)),
     meta('property', 'og:image:width', '1200'),
     meta('property', 'og:image:height', '630'),
     meta('property', 'og:image:alt', ogImageAlt),
     meta('name', 'twitter:card', 'summary_large_image'),
-    meta('name', 'twitter:title', title),
-    meta('name', 'twitter:description', description),
+    meta('name', 'twitter:title', page.title),
+    meta('name', 'twitter:description', page.description),
     meta('name', 'twitter:image', absoluteUrl(ogImage)),
     meta('name', 'twitter:image:alt', ogImageAlt),
-    `<script type="application/ld+json">${structuredData()}</script>`,
-  ].join('\n    ');
+    page.includePersonLd ? `<script type="application/ld+json">${structuredData()}</script>` : '',
+  ]
+    .filter(Boolean)
+    .join('\n    ');
+}
+
+function replaceHead(html: string, page: PageSeo): string {
+  const noscript = `<noscript><p style="padding:2rem;font-family:system-ui,sans-serif">${escapeHtml(profile.name)} — ${escapeHtml(profile.title)}. Please enable JavaScript to view this portfolio. <a href="${escapeHtml(profile.contact.linkedin)}">LinkedIn</a> · <a href="${escapeHtml(profile.contact.github)}">GitHub</a></p></noscript>`;
+  const withHead = html.includes('<!-- portfolio:head -->')
+    ? html.replace('<!-- portfolio:head -->', headTags(page))
+    : html.replace(/<title>[\s\S]*?<\/title>/, headTags(page));
+  return withHead.replace('<!-- portfolio:noscript -->', noscript);
+}
+
+function spaPages(): { fileName: string; seo: PageSeo }[] {
+  return [
+    {
+      fileName: 'index.html',
+      seo: {
+        title: profile.seo.title,
+        description: profile.seo.description,
+        path: '/',
+        type: 'profile',
+        includePersonLd: true,
+      },
+    },
+    {
+      fileName: 'projects/index.html',
+      seo: {
+        title: `Projects | ${profile.name}`,
+        description: projectsIntroduction,
+        path: '/projects',
+      },
+    },
+    ...projects.map((project) => ({
+      fileName: `projects/${project.slug}/index.html`,
+      seo: {
+        title: project.seo.title,
+        description: project.seo.description,
+        path: `/projects/${project.slug}`,
+      },
+    })),
+  ];
 }
 
 /**
@@ -83,6 +133,7 @@ function headTags(): string {
 export function portfolioPlugin(): Plugin {
   let publicDir = '';
   let base = '/';
+  let outDir = 'dist';
 
   const asset = (path: string): string | null =>
     existsSync(resolve(publicDir, path)) ? `${base}${path.replace(/^\//, '')}` : null;
@@ -92,6 +143,7 @@ export function portfolioPlugin(): Plugin {
     configResolved(config) {
       publicDir = config.publicDir;
       base = config.base;
+      outDir = config.build.outDir;
     },
     resolveId(id) {
       return id === VIRTUAL_ID ? RESOLVED_ID : undefined;
@@ -99,9 +151,9 @@ export function portfolioPlugin(): Plugin {
     load(id) {
       if (id !== RESOLVED_ID) return undefined;
       const screenshots: Record<string, string> = {};
-      for (const project of projects) {
-        const src = project.screenshot && asset(project.screenshot.src);
-        if (project.screenshot && src) screenshots[project.screenshot.src] = src;
+      for (const src of collectProjectImagePaths()) {
+        const resolved = asset(src);
+        if (resolved) screenshots[src] = resolved;
       }
       const assets = {
         photo: asset(profile.assets.photo),
@@ -121,10 +173,17 @@ export function portfolioPlugin(): Plugin {
       server.watcher.on('unlink', refresh);
     },
     transformIndexHtml(html) {
-      const noscript = `<noscript><p style="padding:2rem;font-family:system-ui,sans-serif">${escapeHtml(profile.name)} — ${escapeHtml(profile.title)}. Please enable JavaScript to view this portfolio. <a href="${escapeHtml(profile.contact.linkedin)}">LinkedIn</a> · <a href="${escapeHtml(profile.contact.github)}">GitHub</a></p></noscript>`;
-      return html.replace('<!-- portfolio:head -->', headTags()).replace('<!-- portfolio:noscript -->', noscript);
+      return replaceHead(html, {
+        title: profile.seo.title,
+        description: profile.seo.description,
+        path: '/',
+        type: 'profile',
+        includePersonLd: true,
+      });
     },
     generateBundle() {
+      const lastmod = new Date().toISOString().slice(0, 10);
+      const urls = ['', 'projects', ...projects.map((project) => `projects/${project.slug}`)];
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
@@ -133,8 +192,36 @@ export function portfolioPlugin(): Plugin {
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${absoluteUrl()}</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n  </url>\n</urlset>\n`,
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+          .map((path) => `  <url>\n    <loc>${absoluteUrl(path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+          .join('\n')}\n</urlset>\n`,
       });
+    },
+    closeBundle() {
+      const indexPath = resolve(outDir, 'index.html');
+      if (!existsSync(indexPath)) return;
+      const indexHtml = readFileSync(indexPath, 'utf8');
+      const writePage = (fileName: string, html: string) => {
+        const target = resolve(outDir, fileName);
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, html);
+      };
+      for (const page of spaPages()) {
+        if (page.fileName === 'index.html') continue;
+        const html = replaceHead(indexHtml, page.seo);
+        writePage(page.fileName, html);
+        if (page.fileName.endsWith('/index.html')) {
+          writePage(page.fileName.replace(/\/index\.html$/, '.html'), html);
+        }
+      }
+      writePage(
+        '404.html',
+        replaceHead(indexHtml, {
+          title: `Page not found | ${profile.name}`,
+          description: 'The requested page could not be found.',
+          path: '/404',
+        }),
+      );
     },
   };
 }

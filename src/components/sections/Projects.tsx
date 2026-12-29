@@ -1,18 +1,25 @@
-import { projects } from '../../data/projects';
+import { ArrowRight } from 'lucide-react';
+import { getFeaturedProjects } from '../../data/projects/index';
 import { sections } from '../../data/sections';
-import { ProjectCard } from '../ui/ProjectCard';
+import { ProjectGrid } from '../projects/ProjectGrid';
+import { AppLink } from '../ui/AppLink';
 import { Section } from '../ui/Section';
 
 export function Projects() {
+  const featured = getFeaturedProjects();
+
   return (
     <Section section={sections.projects}>
-      <ul className="grid gap-5 md:grid-cols-2">
-        {projects.map((project) => (
-          <li key={project.repository}>
-            <ProjectCard project={project} />
-          </li>
-        ))}
-      </ul>
+      <ProjectGrid projects={featured} variant="featured" />
+      <div className="mt-10 flex justify-center">
+        <AppLink
+          href="/projects"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-5 text-sm font-medium text-fg transition-colors hover:border-subtle hover:bg-surface-raised"
+        >
+          View All Projects
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </AppLink>
+      </div>
     </Section>
   );
 }

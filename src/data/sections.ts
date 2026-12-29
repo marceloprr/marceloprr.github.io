@@ -15,6 +15,7 @@ export const sections = {
     id: 'projects',
     eyebrow: 'Projects',
     title: 'Featured projects',
+    description: 'Selected personal products and engineering case studies.',
   },
   education: { id: 'education', eyebrow: 'Education', title: 'Academic background' },
   contact: {

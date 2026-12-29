@@ -136,6 +136,46 @@
   mask-image: linear-gradient(180deg, #000 30%, transparent 95%);
 }
 
+.project-accent-green {
+  --accent: #34d399;
+  --accent-soft: rgb(16 185 129 / 0.14);
+}
+
+.project-accent-blue {
+  --accent: #7dd3fc;
+  --accent-soft: rgb(56 189 248 / 0.14);
+}
+
+.project-accent-warm {
+  --accent: #fbbf24;
+  --accent-soft: rgb(245 158 11 / 0.14);
+}
+
+.project-accent-violet {
+  --accent: #c4b5fd;
+  --accent-soft: rgb(167 139 250 / 0.16);
+}
+
+:root[data-theme='light'] .project-accent-green {
+  --accent: #047857;
+  --accent-soft: rgb(4 120 87 / 0.1);
+}
+
+:root[data-theme='light'] .project-accent-blue {
+  --accent: #0369a1;
+  --accent-soft: rgb(3 105 161 / 0.1);
+}
+
+:root[data-theme='light'] .project-accent-warm {
+  --accent: #b45309;
+  --accent-soft: rgb(180 83 9 / 0.1);
+}
+
+:root[data-theme='light'] .project-accent-violet {
+  --accent: #6d28d9;
+  --accent-soft: rgb(109 40 217 / 0.1);
+}
+
 @utility text-gradient {
   /* Extend the painted area so descenders (g, p, y) are not clipped. */
   padding-block: 0.12em 0.2em;

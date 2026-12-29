@@ -6,7 +6,8 @@ Professional portfolio website for Marcelo Rodrigues, Senior Software Engineer b
 
 ## Features
 
-- Single-page layout with hero, career highlights, about, experience timeline, skills, projects, education, and contact sections.
+- Homepage with hero, career highlights, about, experience timeline, skills, featured projects, education, and contact sections.
+- Dedicated Projects page and individual project case-study pages.
 - Dark theme by default, with a light theme that persists in `localStorage`.
 - Responsive navigation with an accessible mobile menu and active-section tracking.
 - Resume and profile photo support that appears automatically when the files exist.
@@ -62,9 +63,11 @@ public/
 src/
   components/
     layout/                    Header and footer
+    projects/                  Project cards, detail sections, and galleries
     sections/                  Page sections
     ui/                        Reusable UI components
   data/                        All portfolio content
+  pages/                       Homepage, projects listing, and project detail pages
   hooks/                       Theme and active-section hooks
   styles/                      Tailwind theme and design tokens
   App.tsx
@@ -80,7 +83,7 @@ All professional content lives in `src/data/`:
 | `profile.ts`    | Name, introduction, about, highlights, contact, assets, and SEO |
 | `experience.ts` | Work history                                                    |
 | `skills.ts`     | Skill categories                                                |
-| `projects.ts`   | Featured projects                                               |
+| `projects/`     | Personal project case studies, featured flags, and display order |
 | `education.ts`  | Education                                                       |
 | `sections.ts`   | Section headings and navigation labels                          |
 
@@ -94,21 +97,9 @@ Place a photo at `public/images/profile.jpg` (a square portrait works best) and 
 
 ### Projects
 
-Add a new entry to the `projects` array in `src/data/projects.ts`:
+Add a new file in `src/data/projects/`, export the project object, and register it in `src/data/projects/index.ts`. Optional screenshots belong in `public/images/projects/<slug>/`. Image paths are relative to `public/`. A cover or screenshot is displayed only if the file exists; otherwise a clean placeholder is shown.
 
-```ts
-{
-  name: 'Project name',
-  description: 'Short description.',
-  technologies: ['C#', '.NET'],
-  repository: 'https://github.com/marceloprr/repository-name',
-  demo: 'https://example.com', // optional
-  status: 'In development', // optional
-  screenshot: { src: 'images/projects/project-name.png', alt: 'Project screenshot' }, // optional
-}
-```
-
-Screenshot paths are relative to `public/`. A screenshot is displayed only if the file exists.
+Featured homepage cards are controlled by `featured` and `featuredOrder`. The Projects page order is controlled by `displayOrder`. Public repositories should set `repositoryVisibility: 'public'` and `repositoryUrl`. Private projects should set `repositoryVisibility: 'private'` and omit the repository URL.
 
 ## Deployment
 
