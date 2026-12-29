@@ -6,6 +6,7 @@ import { GitHubIcon } from '../ui/BrandIcons';
 import { ProjectArchitecture } from './ProjectArchitecture';
 import { ProjectGallery } from './ProjectGallery';
 import { ProjectHero } from './ProjectHero';
+import { ProjectLinkButton } from './ProjectLinkButton';
 import { BulletList, NoteList, Paragraphs, ProjectSection } from './ProjectSection';
 import { ProjectTechnologyStack } from './ProjectTechnologyStack';
 
@@ -33,6 +34,12 @@ export function ProjectDetail({ project }: { project: Project }) {
       <ProjectSection id="overview" title="Product Overview">
         <Paragraphs items={project.overview} />
       </ProjectSection>
+
+      {hasItems(project.context) && (
+        <ProjectSection id="context" title="Language and Context">
+          <NoteList items={project.context} />
+        </ProjectSection>
+      )}
 
       <ProjectSection id="problem" title="Problem">
         <Paragraphs items={project.problem} />
@@ -126,10 +133,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               </ButtonLink>
             )}
             {extraLinks.map((link) => (
-              <ButtonLink key={link.href} href={link.href} external>
-                {link.label}
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </ButtonLink>
+              <ProjectLinkButton key={link.href} link={link} />
             ))}
           </div>
         </ProjectSection>

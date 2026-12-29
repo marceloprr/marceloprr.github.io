@@ -11,6 +11,23 @@ export const casausd: Project = {
     'CasaUSD is a web application for simulating U.S. home financing. It is aimed at buyers who need to compare Conventional and FHA programs on the same scenario, including households that fund part of the purchase from Brazil.',
     'The simulator calculates down payment, closing costs, cash to close, principal and interest, mortgage insurance, homeowners insurance, property tax, and HOA dues, then converts the results to Brazilian reais.',
   ],
+  context: [
+    {
+      title: 'An interface in Portuguese',
+      description:
+        'CasaUSD speaks to Brazilian buyers, so the interface is written in Brazilian Portuguese. The name combines “casa,” the Portuguese word for house, with USD. Familiar U.S. mortgage terms such as “cash to close,” “closing,” and “discount points” stay in English alongside the Portuguese explanations.',
+    },
+    {
+      title: 'Two currencies on every result',
+      description:
+        'Each amount appears in U.S. dollars with its equivalent in Brazilian reais (R$) underneath. Real amounts use Brazilian number formatting, so R$ 20.878,08 means 20,878.08 reais.',
+    },
+    {
+      title: 'The cost of sending money from Brazil',
+      description:
+        'The simulator separates money already in the U.S. from money sent from Brazil. Remittances include the FX spread charged on the exchange rate and IOF (Imposto sobre Operações Financeiras), the Brazilian tax on financial transactions.',
+    },
+  ],
   problem: [
     'U.S. mortgage offers mix loan program rules, insurance, taxes, closing costs, and cash-to-close requirements that are difficult to compare from a lender worksheet alone.',
     'Buyers who hold funds in Brazil also need to understand how much of the purchase and monthly payment is paid onshore in dollars versus remitted from Brazil, including FX spread and IOF.',
@@ -112,11 +129,38 @@ export const casausd: Project = {
       src: 'images/projects/casausd/simulator.jpg',
       alt: 'CasaUSD three-step mortgage simulator with live Conventional and FHA comparison',
       caption: 'Scenario inputs and live Conventional versus FHA comparison.',
+      translations: [
+        { original: 'Monte o cenário em três passos', english: 'Build the scenario in three steps' },
+        { original: 'Cenários salvos', english: 'Saved scenarios' },
+        { original: 'Imóvel · Custos · Origem', english: 'Property · Costs · Funding source' },
+        { original: 'Preço e financiamento', english: 'Price and financing' },
+        { original: 'Preço do imóvel', english: 'Home price' },
+        { original: 'Por % de entrada / Financiamento aprovado', english: 'By down payment % / Approved loan amount' },
+        { original: 'Juros de tabela (note rate)', english: 'Stated interest rate (note rate)' },
+        { original: 'Prazo: 30 anos', english: 'Term: 30 years' },
+        { original: 'Quem pede menos agora', english: 'Which one costs less upfront' },
+        { original: 'Parcela mensal total / Juros totais', english: 'Total monthly payment / Total interest' },
+        { original: 'USD nos EUA vs remessa do Brasil', english: 'USD in the U.S. vs. remittance from Brazil' },
+      ],
     },
     {
       src: 'images/projects/casausd/results.jpg',
       alt: 'CasaUSD side-by-side Conventional and FHA result cards',
       caption: 'Side-by-side Conventional and FHA results, including remittance costs.',
+      translations: [
+        { original: 'Conventional vs FHA, lado a lado', english: 'Conventional vs. FHA, side by side' },
+        {
+          original: 'Compara o que sai em dólar nos EUA com o que vem do Brasil (IOF + spread).',
+          english: 'Compares what is paid in dollars in the U.S. with what comes from Brazil (IOF tax + spread).',
+        },
+        { original: 'Privado / Governo', english: 'Private / Government' },
+        { original: 'Menor caixa / Menor parcela', english: 'Lowest cash needed / Lowest payment' },
+        { original: 'Entrada / Financiado', english: 'Down payment / Amount financed' },
+        { original: 'Taxa 6,75% (sem compra de juros)', english: '6.75% rate (no discount points bought)' },
+        { original: 'Transação (corretagem / imposto)', english: 'Transaction (broker commission / tax)' },
+        { original: 'Sem remessa', english: 'No remittance' },
+        { original: 'Prestação / mês via Brasil', english: 'Monthly payment funded from Brazil' },
+      ],
     },
   ],
   repositoryUrl: 'https://github.com/marceloprr/casausd',

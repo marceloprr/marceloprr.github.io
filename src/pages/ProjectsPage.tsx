@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { ProjectGrid } from '../components/projects/ProjectGrid';
 import { FilterSelect } from '../components/ui/FilterSelect';
 import {
@@ -10,22 +10,21 @@ import {
 import { profile } from '../data/profile';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-function addUnique(values: string[], value: string): string[] {
-  return values.includes(value) ? values : [...values, value];
+interface Filters {
+  projectSlug: string;
+  categories: string[];
+  technologies: string[];
 }
+
+type TagGroup = 'categories' | 'technologies';
+
+const emptyFilters: Filters = { projectSlug: 'all', categories: [], technologies: [] };
 
 export function ProjectsPage() {
   const catalog = getCatalogProjects();
-  const [projectSlug, setProjectSlug] = useState('all');
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [selectedTechnologies, setSelectedTechnologies] = useState<string[]>([]);
-  const selectedProject = catalog.find((project) => project.slug === projectSlug);
-  const categories = selectedProject
-    ? [...selectedProject.categories].sort((a, b) => a.localeCompare(b))
-    : getProjectCategories();
-  const technologies = selectedProject
-    ? [...selectedProject.technologies].sort((a, b) => a.localeCompare(b))
-    : getProjectTechnologies();
+  const categories = getProjectCategories();
+  const technologies = getProjectTechnologies();
+  const [filters, setFilters] = useState<Filters>(emptyFilters);
 
   usePageMeta({
     title: `Projects | ${profile.name}`,
@@ -33,22 +32,37 @@ export function ProjectsPage() {
     path: '/projects',
   });
 
-  const filtered = useMemo(
-    () =>
-      catalog.filter((project) => {
-        const projectMatch = projectSlug === 'all' || project.slug === projectSlug;
-        const categoryMatch =
-          selectedCategories.length === 0 || selectedCategories.some((category) => project.categories.includes(category));
-        const technologyMatch =
-          selectedTechnologies.length === 0 ||
-          selectedTechnologies.some((technology) => project.technologies.includes(technology));
-        return projectMatch && categoryMatch && technologyMatch;
-      }),
-    [catalog, projectSlug, selectedCategories, selectedTechnologies],
+  const matches = (selected: string[], tags: string[]) =>
+    selected.length === 0 || selected.some((tag) => tags.includes(tag));
+
+  const filtered = catalog.filter(
+    (project) =>
+      (filters.projectSlug === 'all' || project.slug === filters.projectSlug) &&
+      matches(filters.categories, project.categories) &&
+      matches(filters.technologies, project.technologies),
   );
 
   const hasActiveFilters =
-    projectSlug !== 'all' || selectedCategories.length > 0 || selectedTechnologies.length > 0;
+    filters.projectSlug !== 'all' || filters.categories.length > 0 || filters.technologies.length > 0;
+
+  const selectProject = (slug: string) => {
+    const project = catalog.find((item) => item.slug === slug);
+    setFilters(
+      project
+        ? { projectSlug: slug, categories: [...project.categories], technologies: [...project.technologies] }
+        : emptyFilters,
+    );
+  };
+
+  // Editing any tag detaches the filter from a single project and keeps the chosen tags.
+  const updateTags = (group: TagGroup, update: (tags: string[]) => string[]) =>
+    setFilters((current) => ({ ...current, projectSlug: 'all', [group]: update(current[group]) }));
+
+  const addTag = (group: TagGroup) => (tag: string) =>
+    updateTags(group, (tags) => (tags.includes(tag) ? tags : [...tags, tag]));
+
+  const removeTag = (group: TagGroup) => (tag: string) =>
+    updateTags(group, (tags) => tags.filter((value) => value !== tag));
 
   return (
     <div className="container-page pt-28 pb-16 sm:pt-32 sm:pb-24">
@@ -58,24 +72,12 @@ export function ProjectsPage() {
         <p className="mt-5 text-base leading-7 text-pretty text-muted sm:text-lg">{projectsIntroduction}</p>
       </header>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-3" aria-label="Filter projects">
+      <div role="group" className="mt-10 grid items-start gap-6 lg:grid-cols-3" aria-label="Filter projects">
         <label className="block text-sm">
           <span className="mb-2 block text-muted">Project</span>
           <select
-            value={projectSlug}
-            onChange={(event) => {
-              const nextSlug = event.target.value;
-              const nextProject = catalog.find((project) => project.slug === nextSlug);
-              setProjectSlug(nextSlug);
-              if (nextProject) {
-                setSelectedCategories((current) =>
-                  current.filter((category) => nextProject.categories.includes(category)),
-                );
-                setSelectedTechnologies((current) =>
-                  current.filter((technology) => nextProject.technologies.includes(technology)),
-                );
-              }
-            }}
+            value={filters.projectSlug}
+            onChange={(event) => selectProject(event.target.value)}
             className="h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-fg"
           >
             <option value="all">All projects</option>
@@ -89,31 +91,27 @@ export function ProjectsPage() {
 
         <FilterSelect
           label="Category"
-          placeholder="Select a category"
+          placeholder="Click to add a category"
           items={categories}
-          selected={selectedCategories}
-          onAdd={(item) => setSelectedCategories((current) => addUnique(current, item))}
-          onRemove={(item) => setSelectedCategories((current) => current.filter((value) => value !== item))}
+          selected={filters.categories}
+          onAdd={addTag('categories')}
+          onRemove={removeTag('categories')}
         />
 
         <FilterSelect
           label="Technology"
-          placeholder="Select a technology"
+          placeholder="Click to add a technology"
           items={technologies}
-          selected={selectedTechnologies}
-          onAdd={(item) => setSelectedTechnologies((current) => addUnique(current, item))}
-          onRemove={(item) => setSelectedTechnologies((current) => current.filter((value) => value !== item))}
+          selected={filters.technologies}
+          onAdd={addTag('technologies')}
+          onRemove={removeTag('technologies')}
         />
       </div>
 
       {hasActiveFilters && (
         <button
           type="button"
-          onClick={() => {
-            setProjectSlug('all');
-            setSelectedCategories([]);
-            setSelectedTechnologies([]);
-          }}
+          onClick={() => setFilters(emptyFilters)}
           className="mt-4 text-sm font-medium text-accent hover:underline"
         >
           Clear filters

@@ -12,6 +12,18 @@ export const youtubePlaylistAutomation: Project = {
     'Each routine has a build time, time zone, language, and ordered slots. Daily slots resolve to recent uploads from followed channels; fixed slots keep pinned videos in a defined position.',
     'The dashboard can plan a routine, preview the resulting playlist, and write changes only after YouTube OAuth is configured. Until then, playlists are simulated locally.',
   ],
+  context: [
+    {
+      title: 'English dashboard, Portuguese prayers',
+      description:
+        'The dashboard is in English, while the routines shown here are configured for Brazilian Portuguese. They gather daily Catholic prayer videos from Brazilian priests and ministries, including content from a radio station in Jacarezinho, in the state of Paraná.',
+    },
+    {
+      title: 'Terms in the playlist',
+      description:
+        '“Oração” means prayer. A “terço” is a five-decade rosary, and a “novena” is a prayer repeated over nine days. “Padre” is the title for a Catholic priest, equivalent to “Father” in English.',
+    },
+  ],
   problem: [
     'Playlists that depend on same-day uploads and a fixed running order require repeated manual checks, especially when a video is published later than expected.',
     'Seasonal items, weekday-only prayers, and a pinned closing video make the maintenance work easy to get wrong if it is done by hand every day.',
@@ -118,11 +130,31 @@ export const youtubePlaylistAutomation: Project = {
       src: 'images/projects/youtube-playlist-automation/dashboard.jpg',
       alt: 'YouTube Playlist Automation dashboard with two scheduled prayer routines',
       caption: 'Dashboard with morning and afternoon routines, planned videos, and preview mode.',
+      translations: [
+        { original: 'Oração da Manhã', english: 'Morning Prayer' },
+        { original: 'Oração da Tarde', english: 'Afternoon Prayer' },
+        { original: 'Manhã de Luz de hoje', english: 'Today’s “Morning Light”' },
+        { original: 'Boa noite, meu Jesus', english: 'Good Night, My Jesus' },
+        { original: 'Oração da Couraça de São Patrício', english: 'St. Patrick’s Breastplate Prayer' },
+        { original: 'Consagração a São José', english: 'Consecration to St. Joseph' },
+        {
+          original: 'Milagroso Terço de Nossa Senhora Desatadora dos Nós',
+          english: 'Miraculous Rosary of Our Lady, Undoer of Knots',
+        },
+        { original: 'Terço da Divina Providência', english: 'Divine Providence Rosary' },
+      ],
     },
     {
       src: 'images/projects/youtube-playlist-automation/preview.jpg',
       alt: 'Playlist preview and activity log after simulating the morning routine',
       caption: 'Preview run showing the planned playlist and local activity log.',
+      translations: [
+        { original: 'Oração da Manhã', english: 'Morning Prayer' },
+        { original: 'Couraça de São Patrício', english: 'St. Patrick’s Breastplate' },
+        { original: 'Consagração a São José', english: 'Consecration to St. Joseph' },
+        { original: 'Nossa Senhora Desatadora dos Nós', english: 'Our Lady, Undoer of Knots' },
+        { original: 'Terço da Divina Providência', english: 'Divine Providence Rosary' },
+      ],
     },
   ],
   repositoryUrl: 'https://github.com/marceloprr/automated-youtube-pray-playlist',

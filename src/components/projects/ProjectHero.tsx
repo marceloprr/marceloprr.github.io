@@ -4,6 +4,7 @@ import { ButtonLink } from '../ui/ButtonLink';
 import { GitHubIcon } from '../ui/BrandIcons';
 import { TagList } from '../ui/TagList';
 import { ProjectCover } from './ProjectCover';
+import { ProjectLinkButton } from './ProjectLinkButton';
 import { ProjectStatusBadge } from './ProjectStatusBadge';
 
 export function ProjectHero({ project }: { project: Project }) {
@@ -41,10 +42,7 @@ export function ProjectHero({ project }: { project: Project }) {
             </ButtonLink>
           )}
           {(project.links ?? []).map((link) => (
-            <ButtonLink key={link.href} href={link.href} external>
-              {link.label}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </ButtonLink>
+            <ProjectLinkButton key={link.href} link={link} />
           ))}
         </div>
       </div>

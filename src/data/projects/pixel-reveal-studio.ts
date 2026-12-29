@@ -4,11 +4,12 @@ export const pixelRevealStudio: Project = {
   id: 'pixel-reveal-studio',
   slug: 'pixel-reveal-studio',
   name: 'Pixel Reveal Studio',
-  tagline: 'Automated color-by-number mystery reveal videos in English and Brazilian Portuguese.',
+  tagline: 'Built to create automated color-by-number mystery reveal videos for YouTube in English and Brazilian Portuguese.',
   shortDescription:
-    'A video production studio that turns illustrations into color-by-number quiz videos with multilingual narration, synchronized audio, and batch MP4 rendering.',
+    'A video production studio built to create videos for YouTube. It turns illustrations into color-by-number quiz videos with multilingual narration, synchronized audio, and batch MP4 rendering.',
   overview: [
-    'Pixel Reveal Studio automates the production of interactive color-by-number mystery reveal videos for YouTube Shorts, TikTok, Instagram Reels, and traditional YouTube formats.',
+    'Pixel Reveal Studio was built to create videos for YouTube. It automates the production of interactive color-by-number mystery reveal videos for YouTube Shorts and traditional YouTube formats, and also supports TikTok and Instagram Reels.',
+    'The finished videos are published on two YouTube channels: Pixel Reveal Studio in English and Pixel Reveal Brasil in Brazilian Portuguese.',
     'The application is built for content production in English and Brazilian Portuguese. Channel profiles, localized thumbnails, and publishing metadata are generated alongside each language version.',
     'Operators can work from a batch dashboard or a command-line renderer. The official production path validates a JSON manifest, plans every video, and writes MP4 files plus a matching playlist.',
   ],
@@ -145,8 +146,8 @@ export const pixelRevealStudio: Project = {
   repositoryUrl: 'https://github.com/marceloprr/pixel-reveal-studio',
   repositoryVisibility: 'public',
   links: [
-    { label: 'Pixel Reveal Studio', href: 'https://www.youtube.com/@PixelRevealStudio' },
-    { label: 'Pixel Reveal Brasil', href: 'https://www.youtube.com/@PixelRevealBrasil' },
+    { label: 'Pixel Reveal Studio', href: 'https://www.youtube.com/@PixelRevealStudio', kind: 'youtube' },
+    { label: 'Pixel Reveal Brasil', href: 'https://www.youtube.com/@PixelRevealBrasil', kind: 'youtube' },
   ],
   status: 'Active',
   featured: true,
@@ -156,6 +157,6 @@ export const pixelRevealStudio: Project = {
   seo: {
     title: 'Pixel Reveal Studio | Marcelo Rodrigues',
     description:
-      'Case study of Pixel Reveal Studio, a Java and React application that automates multilingual color-by-number mystery reveal videos.',
+      'Case study of Pixel Reveal Studio, a Java and React application that automates multilingual color-by-number mystery reveal videos for YouTube.',
   },
 };
