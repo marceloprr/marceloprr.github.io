@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { profile } from '../../data/profile';
 import { navigation, navigationIds } from '../../data/sections';
 import { useActiveSection } from '../../hooks/useActiveSection';
+import { useLocation } from '../../hooks/useLocation';
+import { AppLink } from '../ui/AppLink';
 import { GitHubIcon, LinkedInIcon } from '../ui/BrandIcons';
 import { ThemeToggle } from '../ui/ThemeToggle';
 
@@ -14,11 +16,27 @@ const socials = [
 const iconLink =
   'inline-flex size-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-raised hover:text-fg';
 
+function navHref(id: string, pathname: string): string {
+  if (id === 'projects') return '/projects';
+  if (id === 'home') return '/';
+  return pathname === '/' ? `#${id}` : `/#${id}`;
+}
+
 export function Header() {
-  const active = useActiveSection(navigationIds);
+  const location = useLocation();
+  const onHome = location.pathname === '/';
+  const activeSection = useActiveSection(onHome ? navigationIds : []);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  const activeId = location.pathname.startsWith('/projects')
+    ? 'projects'
+    : onHome
+      ? activeSection
+      : location.pathname === '/'
+        ? 'home'
+        : '';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -52,11 +70,7 @@ export function Header() {
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <a
-          href="#home"
-          onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight"
-        >
+        <AppLink href="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
           <span
             aria-hidden="true"
             className="grid size-8 place-items-center rounded-lg border border-line-strong bg-surface-raised font-mono text-xs"
@@ -64,23 +78,27 @@ export function Header() {
             {profile.initials}
           </span>
           <span>{profile.name}</span>
-        </a>
+        </AppLink>
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {navigation.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  aria-current={active === item.id ? 'location' : undefined}
-                  className={`rounded-md px-3 py-2 text-sm transition-colors ${
-                    active === item.id ? 'bg-line font-medium text-fg' : 'text-muted hover:text-fg'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navigation.map((item) => {
+              const href = navHref(item.id, location.pathname);
+              const current = activeId === item.id;
+              return (
+                <li key={item.id}>
+                  <AppLink
+                    href={href}
+                    aria-current={current ? 'page' : undefined}
+                    className={`rounded-md px-3 py-2 text-sm transition-colors ${
+                      current ? 'bg-line font-medium text-fg' : 'text-muted hover:text-fg'
+                    }`}
+                  >
+                    {item.label}
+                  </AppLink>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -122,20 +140,24 @@ export function Header() {
         className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg lg:hidden"
       >
         <ul className="container-page py-3">
-          {navigation.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                onClick={() => setOpen(false)}
-                aria-current={active === item.id ? 'location' : undefined}
-                className={`block rounded-lg px-3 py-3 text-base ${
-                  active === item.id ? 'bg-line font-medium text-fg' : 'text-muted hover:text-fg'
-                }`}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {navigation.map((item) => {
+            const href = navHref(item.id, location.pathname);
+            const current = activeId === item.id;
+            return (
+              <li key={item.id}>
+                <AppLink
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  aria-current={current ? 'page' : undefined}
+                  className={`block rounded-lg px-3 py-3 text-base ${
+                    current ? 'bg-line font-medium text-fg' : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  {item.label}
+                </AppLink>
+              </li>
+            );
+          })}
         </ul>
         <div className="container-page flex gap-2 border-t border-line py-4">
           {socials.map(({ label, href, Icon }) => (

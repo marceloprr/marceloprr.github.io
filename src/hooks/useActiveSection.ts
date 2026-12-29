@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 
 export function useActiveSection(ids: readonly string[]) {
-  const [active, setActive] = useState(ids[0]);
+  const [active, setActive] = useState(ids[0] ?? '');
 
   useEffect(() => {
     let frame = 0;
 
     const update = () => {
       frame = 0;
+      if (ids.length === 0) return;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom) {
         setActive(ids[ids.length - 1]);

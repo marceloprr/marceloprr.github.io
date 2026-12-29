@@ -1,4 +1,6 @@
-import type { AnchorHTMLAttributes } from 'react';
+import type { AnchorHTMLAttributes, MouseEvent } from 'react';
+import { isInternalHref } from '../../lib/paths';
+import { handleInternalClick } from '../../lib/router';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
 
@@ -14,10 +16,25 @@ interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   external?: boolean;
 }
 
-export function ButtonLink({ variant = 'secondary', external = false, className = '', children, ...props }: ButtonLinkProps) {
+export function ButtonLink({
+  variant = 'secondary',
+  external = false,
+  className = '',
+  children,
+  href,
+  onClick,
+  ...props
+}: ButtonLinkProps) {
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    if (!external && isInternalHref(href)) handleInternalClick(event.nativeEvent, href);
+  };
+
   return (
     <a
       {...props}
+      href={href}
+      onClick={handleClick}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap grow sm:grow-0 transition-colors duration-200 ${variants[variant]} ${className}`}
     >

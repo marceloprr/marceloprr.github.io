@@ -84,7 +84,7 @@ export function Hero() {
           </ul>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href={`#${sections.projects.id}`} variant="primary" className="w-full sm:w-auto">
+            <ButtonLink href="/projects" variant="primary" className="w-full sm:w-auto">
               View Projects
               <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
