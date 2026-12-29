@@ -7,7 +7,13 @@ export interface SectionCopy {
 
 export const sections = {
   home: { id: 'home', eyebrow: 'Home', title: 'Home' },
-  highlights: { id: 'highlights', eyebrow: 'Highlights', title: 'Career highlights' },
+  impact: {
+    id: 'impact',
+    eyebrow: 'Achievements',
+    title: 'Engineering Impact',
+    description:
+      'Selected achievements demonstrating my experience in performance optimization, distributed systems, artificial intelligence, and enterprise software engineering.',
+  },
   about: { id: 'about', eyebrow: 'About', title: 'Engineering for systems that matter' },
   experience: { id: 'experience', eyebrow: 'Experience', title: 'Professional experience' },
   skills: { id: 'skills', eyebrow: 'Skills', title: 'Technical expertise' },
