@@ -101,6 +101,8 @@ Add a new file in `src/data/projects/`, export the project object, and register 
 
 Featured homepage cards are controlled by `featured` and `featuredOrder`. The Projects page order is controlled by `displayOrder`. Public repositories should set `repositoryVisibility: 'public'` and `repositoryUrl`. Private projects should set `repositoryVisibility: 'private'` and omit the repository URL.
 
+For products with non-English content, use `context` to add background notes and each screenshot's `translations` to show English translations below the image.
+
 ## Deployment
 
 The site is deployed to GitHub Pages by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Every push to `main` installs dependencies, lints, type checks, builds, and publishes `dist/`. Pull requests run the same checks without deploying.

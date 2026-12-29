@@ -4,11 +4,20 @@ export type RepositoryVisibility = 'public' | 'private';
 
 export type ProjectAccent = 'default' | 'green' | 'blue' | 'warm' | 'violet';
 
+/** English rendering of non-English text shown in the product. */
+export interface Translation {
+  original: string;
+  english: string;
+  /** BCP 47 language of the original text. Defaults to `pt-BR`. */
+  lang?: string;
+}
+
 export interface ProjectImage {
   /** Path inside `public/`, e.g. `images/projects/casausd/cover.png`. */
   src: string;
   alt: string;
   caption?: string;
+  translations?: Translation[];
 }
 
 export interface ProjectVideo {
@@ -36,6 +45,8 @@ export interface NamedNote {
 export interface ProjectLink {
   label: string;
   href: string;
+  /** Shows a brand icon instead of the default external-link arrow. */
+  kind?: 'youtube';
 }
 
 export interface ProjectSeo {
@@ -50,6 +61,8 @@ export interface Project {
   tagline: string;
   shortDescription: string;
   overview: string[];
+  /** Background for readers unfamiliar with the product's language or audience. */
+  context?: NamedNote[];
   problem: string[];
   solution: string[];
   categories: string[];

@@ -58,6 +58,23 @@ export function ProjectGallery({ screenshots, videos }: { screenshots?: ProjectI
               ))}
             </div>
           )}
+          {current.translations && current.translations.length > 0 && (
+            <div className="border-t border-line p-5">
+              <h3 className="font-mono text-xs font-medium tracking-widest text-accent uppercase">
+                English translation
+              </h3>
+              <dl className="mt-4 grid gap-x-8 gap-y-3 text-sm leading-6 sm:grid-cols-2">
+                {current.translations.map((item) => (
+                  <div key={item.original}>
+                    <dt lang={item.lang ?? 'pt-BR'} className="font-medium text-fg">
+                      {item.original}
+                    </dt>
+                    <dd className="text-muted">{item.english}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
         </figure>
       )}
 
