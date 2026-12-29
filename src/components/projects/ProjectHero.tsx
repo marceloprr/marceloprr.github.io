@@ -40,6 +40,12 @@ export function ProjectHero({ project }: { project: Project }) {
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </ButtonLink>
           )}
+          {(project.links ?? []).map((link) => (
+            <ButtonLink key={link.href} href={link.href} external>
+              {link.label}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </ButtonLink>
+          ))}
         </div>
       </div>
       <div className="card relative overflow-hidden">

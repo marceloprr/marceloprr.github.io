@@ -43,12 +43,7 @@ export function Hero() {
       <div aria-hidden="true" className="hero-backdrop absolute inset-0 -z-10" />
       <div className="container-page grid items-center gap-8 pt-24 pb-16 sm:pt-36 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-medium text-muted sm:text-sm">
-            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />
-            {profile.availability}
-          </p>
-
-          <h1 id="hero-heading" className="mt-6">
+          <h1 id="hero-heading">
             <span className="text-gradient block text-4xl font-semibold tracking-tighter text-balance sm:text-6xl lg:text-7xl">
               {profile.name}
             </span>

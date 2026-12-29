@@ -23,7 +23,6 @@ export interface Profile {
     sponsorship: string;
     summary: string;
   };
-  availability: string;
   about: string[];
   highlights: Highlight[];
   contact: {
@@ -67,7 +66,6 @@ export const profile: Profile = {
     sponsorship: 'No employment sponsorship required',
     summary: 'U.S. Permanent Resident — No sponsorship required',
   },
-  availability: 'Available for professional opportunities',
   about: [
     "I'm a software engineer with over two decades of experience designing, developing, and maintaining enterprise applications.",
     "Throughout my career, I've worked on mission-critical financial and healthcare platforms, focusing on backend engineering, distributed systems, application modernization, and performance optimization.",

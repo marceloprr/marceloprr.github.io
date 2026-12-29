@@ -49,11 +49,11 @@ export function ProjectGallery({ screenshots, videos }: { screenshots?: ProjectI
                   onClick={() => setActive(index)}
                   aria-current={index === active ? 'true' : undefined}
                   aria-label={`Show screenshot ${index + 1}: ${image.alt}`}
-                  className={`h-16 w-24 shrink-0 overflow-hidden rounded-md border ${
+                  className={`h-16 w-20 shrink-0 overflow-hidden rounded-md border bg-surface-raised ${
                     index === active ? 'border-accent' : 'border-line'
                   }`}
                 >
-                  <img src={image.resolved} alt="" width={192} height={108} loading="lazy" className="size-full object-cover object-top" />
+                  <img src={image.resolved} alt="" width={160} height={90} loading="lazy" className="size-full object-contain" />
                 </button>
               ))}
             </div>
