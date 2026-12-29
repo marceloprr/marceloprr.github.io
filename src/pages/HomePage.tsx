@@ -1,9 +1,9 @@
 import { About } from '../components/sections/About';
 import { Contact } from '../components/sections/Contact';
 import { Education } from '../components/sections/Education';
+import { EngineeringImpact } from '../components/sections/EngineeringImpact';
 import { Experience } from '../components/sections/Experience';
 import { Hero } from '../components/sections/Hero';
-import { Highlights } from '../components/sections/Highlights';
 import { Projects } from '../components/sections/Projects';
 import { Skills } from '../components/sections/Skills';
 import { profile } from '../data/profile';
@@ -20,7 +20,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <Highlights />
+      <EngineeringImpact />
       <About />
       <Experience />
       <Skills />

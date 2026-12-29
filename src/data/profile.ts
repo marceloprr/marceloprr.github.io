@@ -1,10 +1,3 @@
-export interface Highlight {
-  value: string;
-  label: string;
-  /** Optional context, such as the employer where the result was achieved. */
-  context?: string;
-}
-
 export interface Profile {
   name: string;
   initials: string;
@@ -24,7 +17,6 @@ export interface Profile {
     summary: string;
   };
   about: string[];
-  highlights: Highlight[];
   contact: {
     email: string;
     linkedin: string;
@@ -71,27 +63,6 @@ export const profile: Profile = {
     "Throughout my career, I've worked on mission-critical financial and healthcare platforms, focusing on backend engineering, distributed systems, application modernization, and performance optimization.",
     'My background combines hands-on software development with technical leadership and experience delivering complex solutions in regulated environments.',
     'Today, I continue to explore modern backend technologies, cloud architecture, AI integration, and AI-assisted software engineering through professional and personal projects.',
-  ],
-  highlights: [
-    {
-      value: '20+ Years',
-      label: 'Software Engineering Experience',
-      context: 'Financial services and healthcare',
-    },
-    {
-      value: '85%',
-      label: 'System Performance Improvement',
-      context: 'Banco Safra',
-    },
-    {
-      value: '75%',
-      label: 'Operational Error Reduction',
-      context: 'Banco Safra',
-    },
-    {
-      value: 'Milliseconds',
-      label: 'Critical Operations Previously Taking Minutes',
-    },
   ],
   contact: {
     email: 'marceloprr@gmail.com',

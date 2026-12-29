@@ -6,7 +6,7 @@ Professional portfolio website for Marcelo Rodrigues, Senior Software Engineer b
 
 ## Features
 
-- Homepage with hero, career highlights, about, experience timeline, skills, featured projects, education, and contact sections.
+- Homepage with hero, engineering impact, about, experience timeline, skills, featured projects, education, and contact sections.
 - Dedicated Projects page and individual project case-study pages.
 - Dark theme by default, with a light theme that persists in `localStorage`.
 - Responsive navigation with an accessible mobile menu and active-section tracking.
@@ -80,7 +80,8 @@ All professional content lives in `src/data/`:
 
 | File            | Contents                                                        |
 | --------------- | --------------------------------------------------------------- |
-| `profile.ts`    | Name, introduction, about, highlights, contact, assets, and SEO |
+| `profile.ts`    | Name, introduction, about, contact, assets, and SEO |
+| `achievements.ts` | Engineering Impact cards: headline, title, description, tags, icon, and order |
 | `experience.ts` | Work history                                                    |
 | `skills.ts`     | Skill categories                                                |
 | `projects/`     | Personal project case studies, featured flags, and display order |
